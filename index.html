@@ -1,49 +1,744 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>BlessedNest External Status</title>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }
-    .card { max-width: 780px; margin: 0 auto; background: #1e293b; border-radius: 12px; padding: 20px; border: 1px solid #334155; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; }
-    .up { background: #14532d; color: #86efac; }
-    .down { background: #7f1d1d; color: #fca5a5; }
-    pre { background: #0f172a; padding: 12px; border-radius: 8px; overflow: auto; font-size: 12px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blessednest status</title>
+<script>try{var t=localStorage.getItem("bn-theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"daylight":"midnight";document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+html[data-theme=midnight]{--bg:#090e1a;--bar:#0c1322;--card:#10192c;--card2:#16223b;--log:#080d18;--line:#1f2e4c;--text:#edf2fc;--muted:#93a4c4;--ok:#34d399;--warn:#fbbf24;--crit:#f87171;--info:#60a5fa;--accent:#60a5fa;--shadow:0 12px 32px rgba(0,0,0,.32)}
+html[data-theme=daylight]{--bg:#f4f7fb;--bar:#ffffff;--card:#ffffff;--card2:#f1f5fb;--log:#f6f8fc;--line:#dce4f0;--text:#0f1b33;--muted:#586a88;--ok:#0d9464;--warn:#b4690e;--crit:#d63c3c;--info:#2563eb;--accent:#2563eb;--shadow:0 6px 20px rgba(15,27,51,.06)}
+html[data-theme=terminal]{--bg:#040704;--bar:#060b06;--card:#091109;--card2:#0e190e;--log:#030503;--line:#1b3b1b;--text:#c8f7c8;--muted:#6da66d;--ok:#39ff88;--warn:#ffd24a;--crit:#ff5c5c;--info:#5cd6ff;--accent:#39ff88;--shadow:none;--sans:ui-monospace,Menlo,Consolas,monospace}
+:root{--state:var(--muted);--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;--sans:Inter,"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+html[data-theme=terminal]{--sans:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth}
+html[data-theme=daylight]{color-scheme:light}
+body{margin:0;min-height:100vh;color:var(--text);font:14px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+background:radial-gradient(960px 320px at 50% -110px,color-mix(in srgb,var(--state) 16%,transparent),transparent 70%),var(--bg)}
+body[data-state=ok]{--state:var(--ok)}
+body[data-state=warning]{--state:var(--warn)}
+body[data-state=critical]{--state:var(--crit)}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bar) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#2563eb,#6366f1);box-shadow:0 4px 12px color-mix(in srgb,#2563eb 35%,transparent)}
+html[data-theme=terminal] .logo{background:var(--accent);color:#041004;box-shadow:none}
+.brand{margin-right:auto;line-height:1.25}
+.brand b{display:block;font-size:16px;font-weight:650;letter-spacing:-.01em}
+.brand span{font-size:12px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;color:var(--state);background:color-mix(in srgb,var(--state) 14%,transparent);border:1px solid color-mix(in srgb,var(--state) 28%,transparent)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+body[data-state=critical] .badge .dot{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.next{font-size:12px;color:var(--muted)}
+button{display:inline-flex;align-items:center;gap:7px;font:550 12.5px var(--sans);color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+button:hover{border-color:color-mix(in srgb,var(--text) 35%,var(--line));background:var(--card2)}
+button:disabled{opacity:.6;cursor:default}
+button[aria-pressed=true]{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+
+.tabs{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:550;padding:9px 12px;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+.tabs a:hover{color:var(--text);border-color:var(--accent)}
+.tabs i{font-style:normal;font-size:11px;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--crit);color:#fff}
+.tabs i:empty{display:none}
+
+.wrap{max-width:1240px;margin:0 auto;padding:22px 24px 52px}
+.hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow)}
+.hero-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:var(--state);background:color-mix(in srgb,var(--state) 14%,transparent);border:1px solid color-mix(in srgb,var(--state) 28%,transparent)}
+.hero-ic .ic{width:25px;height:25px;stroke-width:2.3}
+.hero-ic .bad{display:none}
+body[data-state=warning] .good,body[data-state=critical] .good{display:none}
+body[data-state=warning] .bad,body[data-state=critical] .bad{display:block}
+.hero-t{flex:1 1 280px}
+.hero-t h2{margin:0;font-size:22px;line-height:1.22;font-weight:650;letter-spacing:-.02em}
+.hero-t p{margin:4px 0 0;color:var(--muted)}
+.hero-m{display:flex;gap:24px;flex-wrap:wrap}
+.hero-m>div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:11.5px;color:var(--muted)}
+.hero-m b{display:block;font-size:13.5px;color:var(--text);font-weight:600;margin-top:1px}
+
+#banner{display:none;margin-top:12px;padding:12px 18px;border-radius:12px;border:1px solid color-mix(in srgb,var(--state) 55%,var(--line));background:color-mix(in srgb,var(--state) 11%,var(--card))}
+#banner.show{display:block}
+#banner strong{color:var(--state)}
+#banner a{color:var(--accent);font-weight:550}
+#banner ul{margin:6px 0 0;padding-left:18px}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px;margin-top:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c,var(--muted));border-radius:12px;padding:13px 16px;box-shadow:var(--shadow)}
+.kl{font-size:12px;color:var(--muted)}
+.kn{font-size:24px;font-weight:650;line-height:1.25;margin-top:2px}
+.ks{font-size:12px;color:var(--c,var(--muted));font-weight:550;margin-top:2px}
+.ok{--c:var(--ok)}.warn{--c:var(--warn)}.crit{--c:var(--crit)}.info{--c:var(--info)}.unk{--c:var(--muted)}
+
+section{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);margin-top:14px;scroll-margin-top:114px;overflow:hidden;min-width:0}
+section h2{display:flex;align-items:center;gap:9px;margin:0;padding:13px 18px;font-size:14px;font-weight:600;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card2) 45%,transparent)}
+section h2 .ic{color:var(--accent)}
+section h2 small{margin-left:auto;font-weight:500;font-size:12px;color:var(--muted)}
+.body{padding:16px 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2>section{margin-top:14px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+
+.rows{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card2);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:10px}
+.row::before{content:"";width:9px;height:9px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.row-meta{display:flex;flex-direction:column;margin-right:auto;min-width:0}
+.row-title{font-size:13.5px;font-weight:600;color:var(--text)}
+.row-sub{font:11.5px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.pill{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 25%,transparent);white-space:nowrap}
+.none{color:var(--muted);font-style:italic}
+
+.it{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:13px 16px;margin-bottom:10px}
+.it:last-child{margin-bottom:0}
+.it h3{margin:0 0 4px;font-size:14.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.it p{margin:0 0 8px;color:var(--muted);overflow-wrap:anywhere}
+.cmd{display:flex;align-items:center;gap:8px;background:var(--log);border:1px solid var(--line);border-radius:8px;padding:5px 6px 5px 12px;margin-top:6px}
+.cmd code{flex:1;font:12px var(--mono);overflow-x:auto;white-space:nowrap;color:var(--text)}
+.cmd code::before{content:"$ ";color:var(--muted)}
+.cp{padding:4px 10px;font-size:11.5px}
+
+.ai-summary{margin:0;font-size:14.5px;font-weight:500;color:var(--text)}
+.ai-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.kv{font:12px var(--mono);color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:3px 9px}
+.kv b{color:var(--text);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:14px}
+.cols>div{background:var(--card2);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:10px;padding:13px 16px}
+.cols h3{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cols ul{margin:0;padding-left:18px}
+.cols li{margin-bottom:4px}
+.cols li:last-child{margin-bottom:0}
+
+.disks{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.disk{background:var(--card2);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:11px;padding:16px 18px}
+.disk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.mount{font:600 15px var(--mono)}
+.dev{font:12px var(--mono);color:var(--muted);margin-top:2px}
+.pct{font-size:28px;font-weight:650;line-height:1;color:var(--c)}
+.pct small{font-size:14px}
+.track{position:relative;height:10px;border-radius:999px;background:color-mix(in srgb,var(--muted) 20%,transparent);overflow:hidden}
+.track::before,.track::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--card2);z-index:1}
+.track::before{left:80%}
+.track::after{left:90%}
+.fill{height:100%;background:var(--c);border-radius:999px;transition:width .5s ease}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.nums span{display:block;font-size:11.5px;color:var(--muted)}
+.nums b{font-size:13px;font-weight:600}
+
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card2) 25%,transparent)}
+.tools input,.tools select{font:13px var(--sans);color:var(--text);background:var(--log);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.tools input{flex:1 1 200px}
+.logs{max-height:360px;overflow:auto;background:var(--log);font:12px/1.55 var(--mono)}
+.er{display:grid;grid-template-columns:152px 135px 1fr auto;gap:12px;padding:8px 16px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);align-items:start}
+.er:first-child{border-top:0}
+.er time{color:var(--muted)}
+.er .u{color:var(--info);overflow-wrap:anywhere}
+.er .m{overflow-wrap:anywhere;white-space:pre-wrap}
+.logs.nw .m{white-space:nowrap;overflow-x:auto}
+.er.c{background:color-mix(in srgb,var(--crit) 10%,transparent)}
+.er.c .m{color:var(--crit)}
+.er .n{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:0 9px;color:var(--warn);height:20px;line-height:18px}
+@media(max-width:700px){.er{grid-template-columns:1fr;gap:4px}}
+.ev{display:flex;gap:10px;padding:8px 16px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);font:12px var(--mono)}
+.ev:first-child{border-top:0}
+.ev::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);margin-top:6px;flex:none}
+.ev time{color:var(--muted);flex:none}
+.ev span{overflow-wrap:anywhere}
+.empty{padding:18px;color:var(--muted);font-style:italic}
+footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chat-fab{position:fixed;right:22px;bottom:22px;z-index:30;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:var(--accent);color:#06101f;border:0;font-weight:650;box-shadow:0 10px 28px rgba(0,0,0,.38)}
+html[data-theme=terminal] .chat-fab{color:#041004}
+.chat-pop{position:fixed;right:22px;bottom:74px;z-index:30;width:min(390px,calc(100vw - 32px));max-height:72vh;display:none;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.45);overflow:hidden}
+.chat-pop.open{display:flex}
+.chat-pop-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 15px;background:var(--card2);border-bottom:1px solid var(--line);font-weight:600;font-size:13.5px}
+.chat-pop-hd small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.chat-pop-body{padding:12px;display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
+.chat-pop-log{flex:1;min-height:160px;max-height:320px;overflow:auto;padding:12px;border-radius:10px;background:var(--log);border:1px solid var(--line);font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-pop-form{display:flex;gap:8px}
+.chat-pop-form input{flex:1;min-width:0;font:13px var(--sans);color:var(--text);background:var(--log);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+</style>
 </head>
-<body>
-  <div class="card">
-    <h1>BlessedNest Status</h1>
-    <p><span id="badge" class="badge down">CHECKING</span> <strong id="summary">Loading status.json...</strong></p>
-    <p id="meta"></p>
-    <h3>Services & Containers</h3>
-    <pre id="units"></pre>
+<body data-state="unknown">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 22v-9.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+<header>
+<div class="bar">
+<div class="logo"><svg class="ic"><use href="#i-server"/></svg></div>
+<div class="brand"><b>blessednest</b><span>Home server &amp; auto-recovery status</span></div>
+<span class="next" id="next"></span>
+<span class="badge"><span class="dot"></span><span id="badgeText">Connecting</span></span>
+<button id="theme" title="Switch theme">Theme: Midnight</button>
+<button id="sound" aria-pressed="false">Sound Alarm: OFF</button>
+<button id="report" title="Copy a plain-text status report">Copy report</button>
+<button id="refresh"><svg class="ic" style="width:15px;height:15px"><use href="#i-refresh"/></svg>Refresh Now</button>
+</div>
+<nav class="tabs">
+<a href="#sec-diag">Troubleshooting<i id="nDiag"></i></a>
+<a href="#sec-svc">Services &amp; Containers</a>
+<a href="#sec-ai">AI Triage</a>
+<a href="#sec-store">Storage</a>
+<a href="#sec-err">Error Logs<i id="nErr"></i></a>
+<a href="#sec-act">Activity</a>
+</nav>
+</header>
+<div class="wrap">
+<div class="hero">
+<div class="hero-ic"><svg class="ic good"><use href="#i-check"/></svg><svg class="ic bad"><use href="#i-alert"/></svg></div>
+<div class="hero-t"><h2 id="heroTitle">Checking status</h2><p id="heroSub">Fetching the latest snapshot from blessednest.</p></div>
+<div class="hero-m">
+<div>Uptime<b id="uptime">&ndash;</b></div>
+<div>Last snapshot<b id="updated">&ndash;</b></div>
+<div>Snapshot age<b id="age">&ndash;</b></div>
+</div>
+</div>
+<div id="banner" role="alert" aria-live="assertive"></div>
+<div class="kpis" id="kpis"></div>
+
+<section id="sec-diag"><h2><svg class="ic"><use href="#i-tool"/></svg>Troubleshooting &amp; Fixes<small id="diagCount"></small></h2><div class="body" id="diag"></div></section>
+<div class="grid2" id="sec-svc">
+<section><h2><svg class="ic"><use href="#i-server"/></svg>Host Services<small id="svcCount"></small></h2><div class="body"><div class="rows" id="services"></div></div></section>
+<section><h2><svg class="ic"><use href="#i-box"/></svg>Nextcloud Containers<small id="ctrCount"></small></h2><div class="body"><div class="rows" id="containers"></div></div></section>
+</div>
+<section id="sec-ai"><h2><svg class="ic"><use href="#i-shield"/></svg>AI Diagnostic &amp; Auto-Heal<small id="aiTime"></small></h2><div class="body" id="ai"></div></section>
+<section id="sec-store"><h2><svg class="ic"><use href="#i-disk"/></svg>Storage &amp; Drives<small>Warn 80% / Critical 90%</small></h2><div class="body"><div class="disks" id="disks"></div></div></section>
+<section id="sec-err"><h2><svg class="ic"><use href="#i-alert"/></svg>Current-Boot Errors<small id="errMeta"></small></h2>
+<div class="tools"><input id="q" type="search" placeholder="Filter errors by unit, message, or keyword"><select id="unit" aria-label="Filter by unit"><option value="">All units</option></select>
+<button id="wrap" aria-pressed="true">Wrap lines</button><button id="copyErr">Copy errors</button></div>
+<div class="logs" id="errList"></div></section>
+<div class="grid2" id="sec-act">
+<section><h2><svg class="ic"><use href="#i-tool"/></svg>Auto-Heal &amp; Boot Recovery Log<small id="actMeta"></small></h2><div class="logs" id="actions"></div></section>
+
+<section class="card" id="sec-extra" style="margin-top:16px;padding:18px;border:1px solid rgba(148,163,184,.22);border-radius:14px;">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+    <div>
+      <h2 style="margin:0;font-size:1.05rem;">Extended Telemetry &amp; Quick Actions</h2>
+      <div style="font-size:.82rem;opacity:.75;">Wi-Fi link &amp; USB power, load/RAM/thermals, timers &amp; USB backup, endpoints, and actions</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" onclick="copyActionCmd('refresh-monitor')" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit;cursor:pointer;font-size:.8rem;">Copy Refresh Cmd</button>
+      <button type="button" onclick="copyActionCmd('usb-backup')" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit;cursor:pointer;font-size:.8rem;">Copy USB Backup Cmd</button>
+      <button type="button" onclick="copyActionCmd('daily-digest')" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit;cursor:pointer;font-size:.8rem;">Copy Daily Digest Cmd</button>
+      <button type="button" onclick="copyActionCmd('clear-stale-heal')" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit;cursor:pointer;font-size:.8rem;">Copy Clear Stale Heal</button>
+    </div>
   </div>
-  <script>
-    async function refresh() {
-      try {
-        const res = await fetch("./status.json?t=" + Date.now(), { cache: "no-store" });
-        const d = await res.json();
-        const lastMs = Date.parse(d.timestamp || "");
-        const ageSec = Number.isFinite(lastMs) ? Math.floor((Date.now() - lastMs) / 1000) : 999999;
-        const stale = ageSec > 180;
-        const badge = document.getElementById("badge");
-        badge.textContent = stale ? "OFFLINE / STALE" : "ONLINE";
-        badge.className = "badge " + (stale ? "down" : "up");
-        document.getElementById("summary").textContent = stale
-          ? "No recent heartbeat for " + ageSec + "s (server likely off or unreachable)"
-          : "Heartbeat fresh (" + ageSec + "s ago) • Uptime: " + (d.uptime || "unknown");
-        document.getElementById("meta").textContent = "Last snapshot UTC: " + (d.timestamp || "unknown");
-        document.getElementById("units").textContent = JSON.stringify({ services: d.services, containers: d.containers }, null, 2);
-      } catch (e) {
-        document.getElementById("badge").textContent = "ERROR";
-        document.getElementById("summary").textContent = "Failed to fetch status.json: " + e.message;
-      }
+  <div id="extraCmdToast" style="font-size:.8rem;opacity:.85;margin-bottom:10px;min-height:1.1em;"></div>
+  <div id="extraTelemetryGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+    <div style="padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,.16);">Waiting for telemetry...</div>
+  </div>
+</section>
+<script>
+(function(){
+  window.copyActionCmd = function(act){
+    var cmd = "sudo /usr/bin/python3 /usr/local/bin/blessednest-quick-action.py " + act;
+    var toast = document.getElementById("extraCmdToast");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cmd).catch(function(){});
     }
-    refresh();
-    setInterval(refresh, 30000);
-  </script>
+    if (toast) toast.textContent = "Command: " + cmd + " (copied if clipboard allowed)";
+  };
+
+  function renderExtra(data){
+    var box = document.getElementById("extraTelemetryGrid");
+    if (!box) return;
+    var t = (data && data.telemetry) || {};
+    var w = t.wifi || {};
+    var s = t.system || {};
+    var a = t.automation || {};
+    var eps = Array.isArray(t.endpoints) ? t.endpoints : [];
+    var timers = Array.isArray(a.timers) ? a.timers : [];
+    var thermals = Array.isArray(s.thermals) ? s.thermals : [];
+
+    var wifiHtml = "<div style='padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,.16);'>" +
+      "<div style='font-weight:600;margin-bottom:6px;'>Wi-Fi &amp; USB Power</div>" +
+      "<div style='font-size:.84rem;line-height:1.5;'>" +
+      "IF: <b>" + (w.interface || "-") + "</b> (" + (w.connected ? "connected" : "disconnected") + ")<br>" +
+      "SSID: <b>" + (w.ssid || "-") + "</b><br>" +
+      "Signal: <b>" + (w.signal || "-") + "</b><br>" +
+      "TX/RX: <b>" + (w.tx_bitrate || "-") + "</b> / <b>" + (w.rx_bitrate || "-") + "</b><br>" +
+      "Power Save: <b>" + (w.power_save || "-") + "</b> | USB 2-1.4: <b>" + (w.usb_2_1_4_control || "-") + "</b>" +
+      "</div></div>";
+
+    var thermStr = thermals.map(function(z){ return z.type + ": " + z.temp_c + "°C"; }).join(", ") || "n/a";
+    var sysHtml = "<div style='padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,.16);'>" +
+      "<div style='font-weight:600;margin-bottom:6px;'>Load, RAM &amp; Thermals</div>" +
+      "<div style='font-size:.84rem;line-height:1.5;'>" +
+      "Load (1m/5m/15m): <b>" + (s.load_1m || "-") + " / " + (s.load_5m || "-") + " / " + (s.load_15m || "-") + "</b><br>" +
+      "RAM: <b>" + (s.ram_used_gb ?? "-") + " / " + (s.ram_total_gb ?? "-") + " GB</b> (" + (s.ram_use_pct ?? "-") + "%)<br>" +
+      "Thermals: <b>" + thermStr + "</b>" +
+      "</div></div>";
+
+    var timerStr = timers.map(function(tm){ return tm.unit.replace("blessednest-","") + ": <b>" + tm.active + "</b>"; }).join("<br>") || "none";
+    var autoHtml = "<div style='padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,.16);'>" +
+      "<div style='font-weight:600;margin-bottom:6px;'>Timers &amp; USB Backup</div>" +
+      "<div style='font-size:.84rem;line-height:1.5;'>" +
+      timerStr + "<br>" +
+      "USB sdc1: <b>" + (a.usb_sdc1_present ? "present" : "unplugged") + "</b> (mounted: <b>" + (a.usb_mnt_mounted ? "yes" : "no") + "</b>)<br>" +
+      "Latest Backup: <b>" + (a.latest_usb_backup || "none") + "</b>" +
+      "</div></div>";
+
+    var epStr = eps.map(function(e){ return (e.ok ? "OK" : "ERR") + " (" + e.status + ") — " + e.url; }).join("<br>") || "none";
+    var epHtml = "<div style='padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,.16);'>" +
+      "<div style='font-weight:600;margin-bottom:6px;'>Endpoints</div>" +
+      "<div style='font-size:.84rem;line-height:1.5;'>" + epStr + "</div></div>";
+
+    box.innerHTML = wifiHtml + sysHtml + autoHtml + epHtml;
+  }
+
+  var origFetch = window.fetch;
+  if (origFetch) {
+    window.fetch = function(){
+      return origFetch.apply(this, arguments).then(function(res){
+        try {
+          var u = (typeof arguments[0] === "string") ? arguments[0] : (arguments[0] && arguments[0].url) || "";
+          if (u.indexOf("status.json") !== -1) {
+            res.clone().json().then(renderExtra).catch(function(){});
+          }
+        } catch(e){}
+        return res;
+      });
+    };
+  }
+  origFetch("status.json?_t=" + Date.now()).then(function(r){ return r.json(); }).then(renderExtra).catch(function(){});
+})();
+</script>
+
+<section><h2><svg class="ic"><use href="#i-clock"/></svg>Browser Timeline<small>recorded while open</small></h2><div class="logs" id="timeline"></div></section>
+</div>
+<footer id="foot">Polling every 15 seconds</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var POLL=15000,WARN=80,CRIT=90,STALE=180,THEMES=["midnight","daylight","terminal"];
+var $=function(id){return document.getElementById(id)};
+var S={st:null,ai:null,errs:[],items:[],lvl:"unknown",ts:0,nextAt:0,lastBeep:0,sound:false,ctx:null,rep:""};
+
+var LABELS={
+tailscaled:{t:"Tailscale VPN",s:"tailscaled"},
+caddy:{t:"Caddy Reverse Proxy",s:"caddy"},
+docker:{t:"Docker Engine",s:"docker"},
+"wifi-powersave-off.service":{t:"Wi-Fi Power Save Off",s:"wifi-powersave-off.service"},
+"nextcloud-app":{t:"Nextcloud App",s:"nextcloud-app"},
+"nextcloud-db":{t:"Nextcloud Database",s:"nextcloud-db"},
+"nextcloud-redis":{t:"Nextcloud Redis Cache",s:"nextcloud-redis"}
+};
+function metaFor(name){return LABELS[name]||{t:name,s:name}}
+function badgeLabel(val,kind){
+var v=String(val||"").toLowerCase();
+if(kind==="svc"&&v==="enabled")return"enabled (active)";
+return String(val||"unknown");
+}
+
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(v){v=Number(v);return isFinite(v)?v:0}
+function fmt(s){var d=new Date(s);return isNaN(d)?String(s):d.toLocaleString([],{dateStyle:"medium",timeStyle:"medium"})}
+function getJSON(p){return fetch(p+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(p+" returned HTTP "+r.status);return r.json()})}
+function svcCls(v){v=String(v||"").toLowerCase();return v==="active"||v==="enabled"?"ok":v==="activating"||v==="reloading"?"warn":"crit"}
+function ctrCls(v){v=String(v||"").toLowerCase();return v==="running"?"ok":v==="restarting"||v==="starting"?"warn":"crit"}
+function dskCls(p){return p>=CRIT?"crit":p>=WARN?"warn":"ok"}
+
+var SVCWHY={
+tailscaled:"Tailscale is down, so remote access via Tailscale is unavailable.",
+caddy:"Caddy serves this dashboard and proxies Nextcloud over HTTPS.",
+docker:"Docker runs Nextcloud; containers cannot run while Docker is stopped.",
+"wifi-powersave-off.service":"Wi-Fi power saving may be enabled, which can cause wireless drops."
+};
+var CTRWHY={
+"nextcloud-app":"The Nextcloud web application container is not running.",
+"nextcloud-db":"Nextcloud cannot read or write data without its database container.",
+"nextcloud-redis":"Redis caching and file locking are down; Nextcloud may slow down or show lock errors."
+};
+var RULES=[
+{re:/no space left|enospc|disk quota/i,t:"A filesystem is full",l:"crit",w:"Writes are failing; databases and Nextcloud can break.",c:["df -h","sudo du -xh / --max-depth=1 2>/dev/null | sort -h | tail -15","docker system df"]},
+{re:/out of memory|oom-kill|oom_reaper|killed process/i,t:"Out of memory (process killed)",l:"crit",w:"The kernel killed a process because RAM ran out.",c:["free -h","sudo dmesg -T | grep -iE 'out of memory|killed process' | tail","docker stats --no-stream"]},
+{re:/i\/o error|ext4-fs error|blk_update_request|buffer i\/o|critical medium error|ata\d.*(error|failed)/i,t:"Drive or filesystem I/O error",l:"crit",w:"A disk may be failing or a drive/mount disconnected.",c:["sudo dmesg -T | grep -iE 'i/o error|ext4|ata[0-9]' | tail -20","lsblk -f"]},
+{re:/segfault|core dumped|kernel panic|general protection/i,t:"A process crashed",l:"crit",w:"A program crashed hard (segfault or panic).",c:["sudo journalctl -p err -b --no-pager | tail -40"]},
+{re:/tailscale|magicsock|derp|wireguard/i,t:"Tailscale connectivity issue",l:"warn",w:"VPN relay or peer connection trouble.",c:["tailscale status","tailscale netcheck","sudo systemctl status tailscaled --no-pager"]},
+{re:/caddy|acme|certificate|tls handshake/i,t:"Caddy / TLS issue",l:"warn",w:"Reverse proxy or certificate issue.",c:["sudo systemctl status caddy --no-pager","sudo caddy validate --config /etc/caddy/Caddyfile","sudo journalctl -u caddy -n 50 --no-pager"]},
+{re:/wlan|wifi|wpa_supplicant|networkmanager|carrier lost|link is not ready|netplan|disassoc/i,t:"Wi-Fi / network instability",l:"warn",w:"Wireless link dropped or reassociated.",c:["iw dev","systemctl status wifi-powersave-off.service --no-pager"]},
+{re:/docker|containerd|oci runtime|cgroup|runc/i,t:"Docker engine issue",l:"warn",w:"The container runtime reported errors.",c:["sudo systemctl status docker --no-pager","docker ps -a","sudo journalctl -u docker -n 50 --no-pager"]},
+{re:/mysql|mariadb|postgres|database|sqlstate/i,t:"Database errors (nextcloud-db)",l:"warn",w:"Nextcloud's database logged errors.",c:["docker logs --tail 80 nextcloud-db"]},
+{re:/redis/i,t:"Redis errors (nextcloud-redis)",l:"warn",w:"Cache or file-locking layer reported errors.",c:["docker logs --tail 80 nextcloud-redis"]},
+{re:/failed password|authentication failure|invalid user|sshd/i,t:"SSH login failures",l:"warn",w:"Failed SSH sign-in attempts detected.",c:["sudo journalctl -u ssh -n 50 --no-pager"]},
+{re:/failed to start|start request repeated too quickly|failed with result|main process exited/i,t:"A service failed to start",l:"warn",w:"A systemd unit failed or hit a restart limit.",c:["systemctl --failed","sudo journalctl -xe --no-pager | tail -40"]}
+];
+
+function parseErr(line){
+var m=String(line).match(/^(\w{3}\s+\d+\s[\d:]{8}|\d{4}-\d\d-\d\d[T ][\d:.+\-Z]+)\s+(\S+)\s+([^\[:\s]+)(?:\[\d+\])?:\s*(.*)$/);
+var o=m?{t:m[1],u:m[3],m:m[4]}:{t:"",u:"system",m:String(line)};
+o.raw=String(line);
+o.crit=/fatal|panic|out of memory|oom|segfault|i\/o error|ext4-fs error|no space left|killed process/i.test(o.raw);
+return o;
+}
+function groupErrs(arr){
+var g={},out=[];
+(Array.isArray(arr)?arr:[]).forEach(function(l){
+if(!String(l).trim())return;
+var e=parseErr(l),k=e.u+"|"+e.m.replace(/\d+/g,"#");
+if(g[k]){g[k].n++;g[k].t=e.t||g[k].t}else{e.n=1;g[k]=e;out.push(e)}
+});
+return out.reverse();
+}
+
+function analyze(st,ai,err,errs){
+var it=[],cur={};
+function add(l,t,w,c){it.push({l:l,t:t,w:w,c:c||[]})}
+if(!st){
+cur.monitor={v:"unreachable",l:"crit"};
+add("crit","Cannot read status.json",(err&&err.message||"fetch failed")+". The monitor timer may be stopped or Caddy may be unreachable.",
+["systemctl status blessednest-monitor.timer blessednest-monitor.service --no-pager","sudo journalctl -u blessednest-monitor.service -n 40 --no-pager","sudo systemctl restart blessednest-monitor.timer"]);
+return{items:it,cur:cur};
+}
+var age=(Date.now()-Date.parse(st.timestamp))/1000;
+if(isFinite(age)&&age>STALE){
+cur.monitor={v:"stale",l:"crit"};
+add("crit","Monitor data is stale ("+Math.round(age/60)+" min old)","status.json has not refreshed recently.",
+["systemctl list-timers | grep blessednest","sudo journalctl -u blessednest-monitor.service -n 40 --no-pager","sudo systemctl restart blessednest-monitor.timer"]);
+}else cur.monitor={v:"fresh",l:"ok"};
+
+var sv=st.services||{},ct=st.containers||{};
+Object.keys(sv).forEach(function(k){
+var c=svcCls(sv[k]);cur["service "+k]={v:sv[k],l:c};if(c==="ok")return;
+add(c==="warn"?"warn":"crit",metaFor(k).t+" is "+sv[k],SVCWHY[k]||"A host service is not healthy.",
+k==="wifi-powersave-off.service"?["sudo systemctl enable --now "+k,"systemctl status "+k+" --no-pager"]:["systemctl status "+k+" --no-pager","sudo journalctl -u "+k+" -n 50 --no-pager","sudo systemctl restart "+k]);
+});
+Object.keys(ct).forEach(function(k){
+var c=ctrCls(ct[k]);cur["container "+k]={v:ct[k],l:c};if(c==="ok")return;
+add(c==="warn"?"warn":"crit",metaFor(k).t+" is "+ct[k],CTRWHY[k]||"A container is not running.",
+["docker ps -a --filter name="+k,"docker logs --tail 80 "+k,"docker restart "+k]);
+});
+(st.disks||[]).forEach(function(d){
+var p=num(d.use_pct),c=dskCls(p);cur["disk "+d.mount]={v:c,l:c};if(c==="ok")return;
+add(c,d.mount+" is "+p+"% full ("+num(d.avail_gb).toFixed(1)+" GB free)",c==="crit"?"Very little space left; writes can fail soon.":"Getting full; check large files or old logs.",
+["sudo du -xh "+d.mount+" --max-depth=1 2>/dev/null | sort -h | tail -15","docker system df"]);
+});
+var acts=Array.isArray(st.actions)?st.actions:[];
+Object.keys(sv).concat(Object.keys(ct)).forEach(function(k){
+var n=acts.filter(function(a){return String(a).indexOf(k)>-1}).length;
+if(n>=3)add("warn",metaFor(k).t+" triggered auto-heal "+n+" times recently","Repeated restarts may point to an underlying root cause.",
+ct[k]!==undefined?["docker logs --tail 100 "+k]:["sudo journalctl -u "+k+" -n 100 --no-pager"]);
+});
+var seen={};
+RULES.forEach(function(r){
+var h=errs.filter(function(e){return r.re.test(e.raw)});if(!h.length||seen[r.t])return;seen[r.t]=1;
+var n=h.reduce(function(a,e){return a+e.n},0);
+add(r.l,r.t,r.w+" Seen "+n+"x; latest: "+h[0].raw.slice(0,160),r.c);
+});
+if(errs.length&&!Object.keys(seen).length)add("info",errs.length+" unique current-boot error entries","No built-in rule matched; inspect Error Logs for details.",["sudo journalctl -p err -b --no-pager | tail -50"]);
+if(!ai)add("info","AI report unavailable","ai_report.json was not found yet.",["ls -l /var/www/blessednest-status/","systemctl list-timers | grep blessednest"]);
+else{
+var sv2=String(ai.severity||"").toLowerCase();cur.ai={v:sv2,l:sv2==="critical"?"crit":sv2==="warning"?"warn":"ok"};
+if(sv2==="critical"||sv2==="warning")add(sv2==="critical"?"crit":"warn","AI triage: "+(ai.summary||sv2),
+[].concat(ai.issues||[]).join("; ")+((ai.manual_steps||[]).length?" Steps: "+ai.manual_steps.join(" -> "):""),[]);
+}
+var rk={crit:0,warn:1,info:2};
+it.sort(function(a,b){return rk[a.l]-rk[b.l]});
+return{items:it,cur:cur};
+}
+
+function track(cur){
+var prev=store("bn-last"),ev=store("bn-ev")||[],now=Date.now(),flat={};
+Object.keys(cur).forEach(function(k){
+flat[k]=cur[k].v;
+if(prev&&prev[k]!==undefined&&prev[k]!==cur[k].v)ev.push({t:now,l:cur[k].l,m:k+": "+prev[k]+" -> "+cur[k].v});
+});
+store("bn-last",flat);store("bn-ev",ev.slice(-60));
+}
+
+function render(st,ai,e1){
+S.st=st;S.ai=ai;S.errs=groupErrs(st&&st.errors);S.ts=st?Date.parse(st.timestamp):0;
+var r=analyze(st,ai,e1,S.errs),items=r.items;S.items=items;
+var lvl=items.some(function(i){return i.l==="crit"})?"critical":items.some(function(i){return i.l==="warn"})?"warning":"ok";
+S.lvl=lvl;r.cur.overall={v:lvl,l:lvl==="critical"?"crit":lvl==="warning"?"warn":"ok"};track(r.cur);
+document.body.dataset.state=lvl;
+
+var bad=items.filter(function(i){return i.l!=="info"});
+$("badgeText").textContent=lvl==="ok"?"Operational":lvl==="warning"?"Warning":"Critical";
+$("heroTitle").textContent=lvl==="ok"?"All systems operational":lvl==="warning"?"Degraded: attention recommended":"Critical: action required";
+$("heroSub").textContent=lvl==="ok"?"Services, containers, and storage are within normal limits.":bad.length+(bad.length===1?" issue needs":" issues need")+" attention on blessednest.";
+document.title=(lvl==="ok"?"OK":lvl.toUpperCase())+" - blessednest status";
+$("updated").textContent=st&&st.timestamp?fmt(st.timestamp):"unknown";
+$("uptime").textContent=st&&st.uptime||"unknown";
+
+var b=$("banner");
+if(bad.length){
+b.className="show";
+b.innerHTML="<strong>"+(lvl==="critical"?"Critical":"Warning")+": "+bad.length+" active issue"+(bad.length>1?"s":"")+"</strong> <a href=\"#sec-diag\">Jump to troubleshooting</a><ul>"+bad.map(function(i){return"<li>"+esc(i.t)+"</li>"}).join("")+"</ul>";
+}else{b.className="";b.innerHTML=""}
+
+$("nDiag").textContent=bad.length||"";
+$("diagCount").textContent=items.length?items.length+" item"+(items.length>1?"s":""):"";
+$("diag").innerHTML=items.length?items.map(function(i){
+var c=i.l==="crit"?"crit":i.l==="warn"?"warn":"info";
+return'<div class="it '+c+'"><h3><span class="pill '+c+'">'+(i.l==="crit"?"Critical":i.l==="warn"?"Warning":"Info")+"</span>"+esc(i.t)+"</h3><p>"+esc(i.w)+"</p>"+
+i.c.map(function(x){return'<div class="cmd"><code>'+esc(x)+'</code><button class="cp" data-copy="'+esc(x)+'">Copy</button></div>'}).join("")+"</div>";
+}).join(""):'<div class="none">No active issues detected.</div>';
+
+rows("services","svcCount",st&&st.services,svcCls,"svc");
+rows("containers","ctrCount",st&&st.containers,ctrCls,"ctr");
+disks(st);aiCard(ai);errs();acts(st);tl();kpis(st);buildReport();
+$("foot").textContent="Auto-refresh every 15s · Last browser poll "+new Date().toLocaleTimeString();
+tick();
+if(lvl!=="ok")beep(lvl);
+}
+
+function rows(id,cid,o,fn,kind){
+var k=o?Object.keys(o):[];
+if(!k.length){$(id).innerHTML='<div class="none">No data reported.</div>';$(cid).textContent="";return}
+var g=0;
+$(id).innerHTML=k.map(function(n){
+var c=fn(o[n]);if(c==="ok")g++;var m=metaFor(n);
+return'<div class="row '+c+'"><div class="row-meta"><span class="row-title">'+esc(m.t)+'</span><span class="row-sub">'+esc(m.s)+'</span></div><span class="pill">'+esc(badgeLabel(o[n],kind))+"</span></div>";
+}).join("");
+$(cid).textContent=g+" / "+k.length+" healthy";
+}
+
+function disks(st){
+var d=st&&Array.isArray(st.disks)?st.disks:[];
+$("disks").innerHTML=d.length?d.map(function(x){
+var p=num(x.use_pct),c=dskCls(p);
+return'<div class="disk '+c+'"><div class="disk-top"><div><div class="mount">'+esc(x.mount)+'</div><div class="dev">'+esc(x.device)+'</div></div><div class="pct">'+p+"<small>%</small></div></div>"+
+'<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'" aria-label="'+esc(x.mount)+' usage"><div class="fill" style="width:'+Math.min(100,Math.max(0,p))+'%"></div></div>'+
+'<div class="nums"><div><span>Used</span><b>'+num(x.used_gb).toFixed(1)+' GB</b></div><div><span>Free</span><b>'+num(x.avail_gb).toFixed(1)+' GB</b></div><div><span>Total</span><b>'+num(x.size_gb).toFixed(1)+" GB</b></div></div></div>";
+}).join(""):'<div class="none">No drives reported.</div>';
+}
+
+function list(a,e){return a&&a.length?"<ul>"+a.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>":'<div class="none">'+e+"</div>"}
+
+function aiCard(ai){
+if(!ai){$("ai").innerHTML='<div class="none">No AI report yet (ai_report.json not found).</div>';$("aiTime").textContent="";return}
+var s=String(ai.severity||"").toLowerCase(),c=s==="critical"?"crit":s==="warning"?"warn":s==="ok"?"ok":"unk";
+$("aiTime").textContent=ai.timestamp?"Report "+fmt(ai.timestamp):"";
+var note=ai.ai_fallback_note?'<div class="kv">Fallback: <b>'+esc(ai.ai_fallback_note)+'</b></div>':"";
+$("ai").innerHTML='<div class="ai-head"><span class="pill '+c+'">'+esc(s||"unknown")+'</span><span class="kv">Safe action: <b>'+esc(ai.safe_action||"none")+'</b></span><span class="kv">Applied: <b>'+esc(ai.applied_action||"none")+"</b></span>"+note+
+'</div><p class="ai-summary">'+esc(ai.summary||"No summary provided.")+'</p><div class="cols"><div><h3>Issues</h3>'+list(ai.issues,"No issues reported.")+"</div><div><h3>Manual steps</h3>"+list(ai.manual_steps,"No manual steps needed.")+"</div></div>";
+}
+
+function errs(){
+var q=$("q").value.toLowerCase(),u=$("unit").value,sel=$("unit"),us=[];
+S.errs.forEach(function(e){if(us.indexOf(e.u)<0)us.push(e.u)});us.sort();
+if(sel.options.length!==us.length+1){
+sel.innerHTML='<option value="">All units</option>'+us.map(function(x){return"<option>"+esc(x)+"</option>"}).join("");
+sel.value=us.indexOf(u)>-1?u:"";
+}
+var f=S.errs.filter(function(e){return(!u||e.u===u)&&(!q||e.raw.toLowerCase().indexOf(q)>-1)}),tot=S.errs.reduce(function(a,e){return a+e.n},0);
+$("errMeta").textContent=tot+" total, "+S.errs.length+" unique"+(f.length!==S.errs.length?" ("+f.length+" shown)":"");
+$("nErr").textContent=S.errs.length||"";
+$("errList").innerHTML=f.length?f.map(function(e){
+return'<div class="er'+(e.crit?" c":"")+'"><time>'+esc(e.t||"")+'</time><span class="u">'+esc(e.u)+'</span><span class="m">'+esc(e.m)+'</span>'+(e.n>1?'<span class="n">x'+e.n+"</span>":"<span></span>")+"</div>";
+}).join(""):'<div class="empty">'+(S.errs.length?"No errors match your filter.":"No current-boot errors.")+"</div>";
+}
+
+function acts(st){
+var a=(st&&Array.isArray(st.actions)?st.actions:[]).filter(function(x){return String(x).trim()});
+$("actMeta").textContent=a.length?a.length+" recent":"";
+$("actions").innerHTML=a.length?a.slice().reverse().map(function(x){return'<div class="er" style="grid-template-columns:1fr"><span class="m">'+esc(x)+"</span></div>"}).join(""):'<div class="empty">No recovery actions recorded yet.</div>';
+}
+
+function tl(){
+var ev=(store("bn-ev")||[]).slice().reverse();
+$("timeline").innerHTML=ev.length?ev.map(function(e){
+return'<div class="ev '+(e.l==="ok"?"ok":e.l==="warn"?"warn":"crit")+'"><time>'+new Date(e.t).toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"})+"</time><span>"+esc(e.m)+"</span></div>";
+}).join(""):'<div class="empty">No state changes recorded in this browser yet.</div>';
+}
+
+function tile(l,v,s,c){return'<div class="kpi '+c+'"><div class="kl">'+esc(l)+'</div><div class="kn">'+esc(v)+'</div><div class="ks">'+esc(s)+"</div></div>"}
+
+function kpis(st){
+function cnt(o,f){var a=o?Object.keys(o):[];return[a.filter(function(x){return f(o[x])==="ok"}).length,a.length]}
+var s=cnt(st&&st.services,svcCls),c=cnt(st&&st.containers,ctrCls),w=-1,wm="";
+((st&&st.disks)||[]).forEach(function(d){var p=num(d.use_pct);if(p>w){w=p;wm=d.mount}});
+var aiS=S.ai?String(S.ai.severity||"unknown").toLowerCase():"none";
+var aiC=aiS==="critical"?"crit":aiS==="warning"?"warn":aiS==="ok"?"ok":"unk";
+$("kpis").innerHTML=
+tile("Services",s.length?s[0]+"/"+s[1]:"–",s.length?(s[0]===s[1]?"All active":"Check services"):"No data",s.length?(s[0]===s[1]?"ok":"crit"):"unk")+
+tile("Containers",c.length?c[0]+"/"+c[1]:"–",c.length?(c[0]===c[1]?"All running":"Check containers"):"No data",c.length?(c[0]===c[1]?"ok":"crit"):"unk")+
+tile("Highest Disk",w>=0?w+"%":"–",w>=0?(wm||"Storage"):"No drives",w>=0?dskCls(w):"unk")+
+tile("AI Triage",aiS.toUpperCase(),S.ai&&S.ai.applied_action&&S.ai.applied_action!=="none"?"Applied: "+S.ai.applied_action:"No action applied",aiC);
+}
+
+function buildReport(){
+var lines=["blessednest status ("+S.lvl.toUpperCase()+")"];
+if(S.st&&S.st.timestamp)lines.push("Snapshot: "+S.st.timestamp+" | Uptime: "+(S.st.uptime||"unknown"));
+if(S.ai){
+lines.push("AI: ["+(S.ai.severity||"unknown")+"] "+(S.ai.summary||""));
+if(S.ai.safe_action||S.ai.applied_action)lines.push("Safe action: "+(S.ai.safe_action||"none")+" | Applied: "+(S.ai.applied_action||"none"));
+}
+if(S.items.length){lines.push("Findings:");S.items.forEach(function(i){lines.push(" - ["+i.l+"] "+i.t+": "+i.w)})}
+S.rep=lines.join("\n");
+}
+
+function beep(lvl){
+if(!S.sound)return;
+var now=Date.now();
+if(now-S.lastBeep<60000)return;
+S.lastBeep=now;
+try{
+var C=window.AudioContext||window.webkitAudioContext;
+if(!C)return;
+if(!S.ctx)S.ctx=new C();
+var o=S.ctx.createOscillator(),g=S.ctx.createGain();
+o.type="sine";o.frequency.value=lvl==="critical"?740:520;
+g.gain.value=0.05;o.connect(g);g.connect(S.ctx.destination);
+o.start();setTimeout(function(){o.stop()},lvl==="critical"?260:150);
+}catch(e){}
+}
+
+function tick(){
+var rem=Math.max(0,Math.ceil((S.nextAt-Date.now())/1000));
+$("next").textContent="Next check in "+rem+"s";
+if(S.ts){
+var age=Math.max(0,Math.floor((Date.now()-S.ts)/1000));
+$("age").textContent=age<60?age+"s":Math.floor(age/60)+"m "+(age%60)+"s";
+}else $("age").textContent="–";
+}
+
+function poll(){
+S.nextAt=Date.now()+POLL;
+$("refresh").disabled=true;
+Promise.all([
+getJSON("status.json").then(function(d){return{ok:d,err:null}},function(e){return{ok:null,err:e}}),
+getJSON("ai_report.json").then(function(d){return d},function(){return null})
+]).then(function(res){render(res[0].ok,res[1],res[0].err)}).finally(function(){$("refresh").disabled=false});
+}
+
+function copyText(txt,btn){
+if(!txt)return;
+var done=function(){if(!btn)return;var prev=btn.textContent;btn.textContent="Copied";setTimeout(function(){btn.textContent=prev},1200)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt,done)})}
+else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(ta);
+}
+
+var curTheme=document.documentElement.dataset.theme||"midnight";
+function syncThemeBtn(){$("theme").textContent="Theme: "+curTheme.charAt(0).toUpperCase()+curTheme.slice(1)}
+syncThemeBtn();
+$("theme").addEventListener("click",function(){
+var idx=(THEMES.indexOf(curTheme)+1)%THEMES.length;
+curTheme=THEMES[idx];
+document.documentElement.dataset.theme=curTheme;
+store("bn-theme",curTheme);
+syncThemeBtn();
+});
+$("sound").addEventListener("click",function(){
+S.sound=!S.sound;
+this.setAttribute("aria-pressed",S.sound?"true":"false");
+this.textContent="Sound Alarm: "+(S.sound?"ON":"OFF");
+if(S.sound){S.lastBeep=0;beep(S.lvl==="critical"?"critical":"warning")}
+});
+$("report").addEventListener("click",function(){copyText(S.rep,this)});
+$("refresh").addEventListener("click",poll);
+$("q").addEventListener("input",errs);
+$("unit").addEventListener("change",errs);
+$("wrap").addEventListener("click",function(){
+var on=this.getAttribute("aria-pressed")==="true";
+this.setAttribute("aria-pressed",on?"false":"true");
+$("errList").classList.toggle("nw",on);
+});
+$("copyErr").addEventListener("click",function(){
+var txt=S.errs.map(function(e){return e.raw}).join("\n");
+copyText(txt,this);
+});
+document.addEventListener("click",function(e){
+var b=e.target.closest(".cp");
+if(b)copyText(b.getAttribute("data-copy")||"",b);
+});
+
+setInterval(tick,1000);
+poll();
+setInterval(poll,POLL);
+function sendAiQ(){
+var inp=$("aiQ"),btn=$("aiSend"),box=$("aiChatLog");
+var q=(inp.value||"").trim();
+if(!q)return;
+btn.disabled=true;
+box.textContent="You: "+q+"\n\nThinking...";
+fetch("/api/ask",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({question:q})
+}).then(function(r){return r.json()}).then(function(d){
+box.textContent="You: "+q+"\n\nAI: "+(d.ok?d.answer:("Error: "+(d.error||"failed")));
+}).catch(function(e){
+box.textContent="You: "+q+"\n\nError: "+e.message;
+}).finally(function(){btn.disabled=false});
+}
+$("aiSend").addEventListener("click",sendAiQ);
+$("aiQ").addEventListener("keydown",function(e){if(e.key==="Enter")sendAiQ()});
+var fab=$("chatFab"),pop=$("chatPop"),clsBtn=$("chatClose");
+function setPop(o){pop.classList.toggle("open",o);fab.setAttribute("aria-expanded",o?"true":"false");if(o)setTimeout(function(){$("aiQ").focus()},40)}
+fab.addEventListener("click",function(){setPop(!pop.classList.contains("open"))});
+clsBtn.addEventListener("click",function(){setPop(false)});
+function sendAiQ(){var i=$("aiQ"),b=$("aiSend"),x=$("aiChatLog"),q=(i.value||"").trim();if(!q)return;b.disabled=true;x.textContent="You: "+q+"\n\nThinking...";fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q})}).then(function(r){return r.text()}).then(function(t){var d;try{d=JSON.parse(t)}catch(e){throw new Error("Bad JSON: "+t.slice(0,120))}x.textContent="You: "+q+"\n\nAI: "+(d.ok?d.answer:("Error: "+(d.error||"failed")))}).catch(function(e){x.textContent="You: "+q+"\n\nError: "+e.message}).finally(function(){b.disabled=false})}
+$("aiSend").addEventListener("click",sendAiQ);
+$("aiQ").addEventListener("keydown",function(e){if(e.key==="Enter")sendAiQ()});
+})();
+</script>
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPop"><svg class="ic" style="width:16px;height:16px"><use href="#i-shield"/></svg>Ask AI</button>
+<div class="chat-pop" id="chatPop" role="dialog" aria-label="Ask blessednest AI">
+<div class="chat-pop-hd"><div>blessednest AI<small>live server context</small></div><button id="chatClose" type="button" style="padding:4px 9px;font-size:12px">Close</button></div>
+<div class="chat-pop-body"><div class="chat-pop-log" id="aiChatLog">Ask anything about blessednest services, Nextcloud containers, disks, or errors.</div>
+<div class="chat-pop-form"><input id="aiQ" type="search" placeholder="Ask a question..."><button id="aiSend" type="button">Send</button></div></div>
+</div>
+<script id="bn-popup-init">
+(function(){
+var fab = document.getElementById("chatFab");
+var pop = document.getElementById("chatPop");
+var cls = document.getElementById("chatClose");
+var inp = document.getElementById("aiQ");
+var btn = document.getElementById("aiSend");
+var log = document.getElementById("aiChatLog");
+if (!fab || !pop) return;
+function setOpen(open) {
+pop.classList.toggle("open", open);
+fab.setAttribute("aria-expanded", open ? "true" : "false");
+if (open && inp) setTimeout(function(){ inp.focus(); }, 30);
+}
+fab.addEventListener("click", function(e) {
+e.preventDefault();
+setOpen(!pop.classList.contains("open"));
+});
+if (cls) cls.addEventListener("click", function() { setOpen(false); });
+function sendQ() {
+if (!inp || !log) return;
+var q = (inp.value || "").trim();
+if (!q) return;
+if (btn) btn.disabled = true;
+log.textContent = "You: " + q + "\n\nThinking...";
+fetch("/api/ask", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ question: q })
+})
+.then(function(r) { return r.text(); })
+.then(function(txt) {
+  var d;
+  try { d = JSON.parse(txt); } catch (e) { throw new Error("Bad JSON: " + txt.slice(0, 120)); }
+  log.textContent = "You: " + q + "\n\nAI: " + (d.ok ? d.answer : ("Error: " + (d.error || "failed")));
+})
+.catch(function(err) {
+  log.textContent = "You: " + q + "\n\nError: " + err.message;
+})
+.finally(function() { if (btn) btn.disabled = false; });
+}
+if (btn) btn.addEventListener("click", sendQ);
+if (inp) inp.addEventListener("keydown", function(e) { if (e.key === "Enter") sendQ(); });
+})();
+</script>
 </body>
 </html>
