@@ -1,0 +1,153 @@
+{
+  "timestamp": "2026-12-22T07:26:08+00:00",
+  "uptime": "up 1 hour, 59 minutes",
+  "services": {
+    "tailscaled": "active",
+    "caddy": "active",
+    "docker": "active",
+    "wifi-powersave-off.service": "enabled"
+  },
+  "containers": {
+    "nextcloud-app": "running",
+    "nextcloud-db": "running",
+    "nextcloud-redis": "running"
+  },
+  "disks": [
+    {
+      "device": "/dev/mapper/ubuntu--vg-ubuntu--lv",
+      "mount": "/",
+      "size_gb": 465.9,
+      "used_gb": 13.0,
+      "avail_gb": 432.9,
+      "use_pct": 3
+    },
+    {
+      "device": "/dev/sdb2",
+      "mount": "/boot",
+      "size_gb": 1.9,
+      "used_gb": 0.1,
+      "avail_gb": 1.7,
+      "use_pct": 7
+    },
+    {
+      "device": "/dev/sdc1",
+      "mount": "/mnt/usb32",
+      "size_gb": 28.6,
+      "used_gb": 2.6,
+      "avail_gb": 26.0,
+      "use_pct": 10
+    },
+    {
+      "device": "/dev/sdb1",
+      "mount": "/boot/efi",
+      "size_gb": 1.0,
+      "used_gb": 0.0,
+      "avail_gb": 1.0,
+      "use_pct": 1
+    },
+    {
+      "device": "/dev/sda1",
+      "mount": "/mnt/seagate1tb",
+      "size_gb": 915.8,
+      "used_gb": 53.0,
+      "avail_gb": 816.2,
+      "use_pct": 7
+    }
+  ],
+  "errors": [],
+  "actions": [
+    "[2026-12-20T19:02:55+00:00] boot-heal: Starting post-boot recovery pass",
+    "[2026-12-20T19:02:55+00:00] boot-heal: Disabled Wi-Fi power save on wlxa829dc317ef3",
+    "[2026-12-20T19:02:56+00:00] boot-heal: Completed post-boot monitor & AI triage snapshot",
+    "[2026-12-20T21:12:00+00:00] boot-heal: Starting post-boot recovery pass",
+    "[2026-12-20T21:12:04+00:00] boot-heal: Disabled Wi-Fi power save on wlxa829dc317ef3",
+    "[2026-12-20T21:12:04+00:00] boot-heal: Restarted service caddy",
+    "2026-12-20T21:12:04+00:00 [HEAL] Restarting svc_caddy",
+    "2026-12-20T21:12:16+00:00 [HEAL] Restarting svc_caddy",
+    "[2026-12-22T05:26:35+00:00] boot-heal: Starting post-boot recovery pass",
+    "[2026-12-22T05:26:35+00:00] boot-heal: Disabled Wi-Fi power save on wlxa829dc317ef3",
+    "[2026-12-22T05:26:35+00:00] boot-heal: Restarted service caddy",
+    "[2026-12-22T05:26:37+00:00] boot-heal: Completed post-boot monitor & AI triage snapshot"
+  ],
+  "telemetry": {
+    "wifi": {
+      "interface": "wlxa829dc317ef3",
+      "connected": true,
+      "ssid": "A1 Block 1st  floor1_5GHz",
+      "signal": "-52 dBm",
+      "tx_bitrate": "433.3 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 1",
+      "rx_bitrate": "263.3 MBit/s VHT-MCS 6 80MHz VHT-NSS 1",
+      "power_save": "off",
+      "usb_2_1_4_control": "on"
+    },
+    "system": {
+      "load_1m": "0.18",
+      "load_5m": "0.07",
+      "load_15m": "0.04",
+      "ram_used_gb": 1.0,
+      "ram_total_gb": 11.57,
+      "ram_use_pct": 8.6,
+      "thermals": [
+        {
+          "zone": "thermal_zone0",
+          "type": "acpitz",
+          "temp_c": 27.8
+        },
+        {
+          "zone": "thermal_zone1",
+          "type": "acpitz",
+          "temp_c": 29.8
+        },
+        {
+          "zone": "thermal_zone2",
+          "type": "x86_pkg_temp",
+          "temp_c": 36.0
+        }
+      ]
+    },
+    "automation": {
+      "timers": [
+        {
+          "unit": "blessednest-watch.timer",
+          "active": "active",
+          "last_trigger": "Tue 2026-12-22 07:25:39 UTC",
+          "next_run": ""
+        },
+        {
+          "unit": "blessednest-daily.timer",
+          "active": "active",
+          "last_trigger": "Tue 2026-12-22 05:36:39 UTC",
+          "next_run": ""
+        },
+        {
+          "unit": "blessednest-weekly-usb.timer",
+          "active": "active",
+          "last_trigger": "Sun 2026-12-20 20:51:31 UTC",
+          "next_run": "Sun 2026-12-27 03:00:00 UTC"
+        }
+      ],
+      "usb_sdc1_present": true,
+      "usb_mnt_mounted": true,
+      "latest_usb_backup": "blessednest-weekly-2026-W51-2026-12-20"
+    },
+    "endpoints": [
+      {
+        "url": "http://127.0.0.1:8089/api/ask",
+        "status": 501,
+        "ok": false
+      },
+      {
+        "url": "http://status.blessednest.in",
+        "status": 0,
+        "ok": false,
+        "error": "<urlopen error [Errno -2] Name or service not known>"
+      },
+      {
+        "url": "http://127.0.0.1:8080",
+        "status": 0,
+        "ok": false,
+        "error": "<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1001)>"
+      }
+    ]
+  }
+}

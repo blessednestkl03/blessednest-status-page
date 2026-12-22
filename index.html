@@ -33,9 +33,9 @@
         badge.textContent = stale ? "OFFLINE / STALE" : "ONLINE";
         badge.className = "badge " + (stale ? "down" : "up");
         document.getElementById("summary").textContent = stale
-          ? `No recent heartbeat for ${ageSec}s (server likely off or unreachable)`
-          : `Heartbeat fresh (${ageSec}s ago) • Uptime: ${d.uptime || "unknown"}`;
-        document.getElementById("meta").textContent = `Last snapshot UTC: ${d.timestamp || "unknown"}`;
+          ? "No recent heartbeat for " + ageSec + "s (server likely off or unreachable)"
+          : "Heartbeat fresh (" + ageSec + "s ago) • Uptime: " + (d.uptime || "unknown");
+        document.getElementById("meta").textContent = "Last snapshot UTC: " + (d.timestamp || "unknown");
         document.getElementById("units").textContent = JSON.stringify({ services: d.services, containers: d.containers }, null, 2);
       } catch (e) {
         document.getElementById("badge").textContent = "ERROR";
