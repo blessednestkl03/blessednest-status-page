@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-22T17:32:35+00:00",
-  "uptime": "up 8 hours, 36 minutes",
+  "timestamp": "2026-12-22T17:33:45+00:00",
+  "uptime": "up 8 hours, 37 minutes",
   "services": {
     "tailscaled": "active",
     "caddy": "active",
@@ -33,7 +33,7 @@
       "device": "/dev/sda1",
       "mount": "/mnt/seagate1tb",
       "size_gb": 915.8,
-      "used_gb": 53.1,
+      "used_gb": 53.2,
       "avail_gb": 816.1,
       "use_pct": 7
     },
@@ -74,9 +74,9 @@
       "usb_2_1_4_control": "unknown"
     },
     "system": {
-      "load_1m": "0.08",
-      "load_5m": "0.12",
-      "load_15m": "0.09",
+      "load_1m": "0.02",
+      "load_5m": "0.10",
+      "load_15m": "0.08",
       "ram_used_gb": 1.02,
       "ram_total_gb": 11.57,
       "ram_use_pct": 8.8,
@@ -94,7 +94,7 @@
         {
           "zone": "thermal_zone2",
           "type": "x86_pkg_temp",
-          "temp_c": 40.0
+          "temp_c": 38.0
         }
       ]
     },
@@ -103,7 +103,7 @@
         {
           "unit": "blessednest-watch.timer",
           "active": "active",
-          "last_trigger": "Tue 2026-12-22 17:32:35 UTC",
+          "last_trigger": "Tue 2026-12-22 17:33:45 UTC",
           "next_run": ""
         },
         {
