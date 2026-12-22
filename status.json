@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-22T08:49:16+00:00",
-  "uptime": "up 3 hours, 22 minutes",
+  "timestamp": "2026-12-22T08:50:19+00:00",
+  "uptime": "up 3 hours, 24 minutes",
   "services": {
     "tailscaled": "active",
     "caddy": "active",
@@ -49,28 +49,14 @@
       "device": "/dev/sda1",
       "mount": "/mnt/seagate1tb",
       "size_gb": 915.8,
-      "used_gb": 53.0,
+      "used_gb": 53.1,
       "avail_gb": 816.2,
       "use_pct": 7
     }
   ],
   "errors": [],
   "actions": [
-    "[2026-12-20T19:02:55+00:00] boot-heal: Starting post-boot recovery pass",
-    "[2026-12-20T19:02:55+00:00] boot-heal: Disabled Wi-Fi power save on wlxa829dc317ef3",
-    "[2026-12-20T19:02:56+00:00] boot-heal: Completed post-boot monitor & AI triage snapshot",
-    "[2026-12-20T21:12:00+00:00] boot-heal: Starting post-boot recovery pass",
-    "[2026-12-20T21:12:04+00:00] boot-heal: Disabled Wi-Fi power save on wlxa829dc317ef3",
-    "[2026-12-20T21:12:04+00:00] boot-heal: Restarted service caddy",
-    "2026-12-20T21:12:04+00:00 [HEAL] Restarting svc_caddy",
-    "2026-12-20T21:12:16+00:00 [HEAL] Restarting svc_caddy",
-    "[2026-12-22T05:26:35+00:00] boot-heal: Starting post-boot recovery pass",
-    "[2026-12-22T05:26:35+00:00] boot-heal: Disabled Wi-Fi power save on wlxa829dc317ef3",
-    "[2026-12-22T05:26:35+00:00] boot-heal: Restarted service caddy",
-    "[2026-12-22T05:26:37+00:00] boot-heal: Completed post-boot monitor & AI triage snapshot",
-    "2026-12-22T08:28:43+00:00 [HEAL] Restarting ctr_nextcloud-redis (status=exited, health=none)",
-    "2026-12-22T08:35:57.121190+00:00 [AI-ESCALATE] severity=critical action=restart_caddy issues=1 diag=Dec 22 05:26:35 blessednest caddy[1834]: {\"level\":\"info\",\"ts\":1797917195.5261064,\"logger\":\"tls\",\"msg\":\"reloading managed certificate\",\"identifiers\":[\"blessednest.in\"]} | Dec 22 05:26:35 blessednest caddy[1834]: {\"level\":\"info\",\"ts\":1797917195.5263374,\"logger\":\"tls.cache\",\"msg\":\"replaced certificate in cache\",\"subjects\":[\"blessednest.in\"],\"new_expiration\":1797960396} | Dec 22 07:41:54 blessednest caddy[1834]: {\"level\":\"warn\",\"ts\":1797925314.245757,\"logger\":\"http.handlers.reverse_proxy\",\"msg\":\"aborting with incomplete response\",\"upstream\":\"127.0.0.1:8080\",\"duration\":3.653300133,\"request\":{\"remote_ip\":\"100.81.66.51\",\"remote_port\":\"54177\",\"client_ip\":\"100.81.66.51\",\"proto\":\"HTTP/3.0\",\"method\":\"PROPFIND\",\"host\":\"blessednest.in\",\"uri\":\"/remote.php/dav/files/Arpiththomas/Family%20Vault/backup%202\",\"headers\":{\"Accept-Encoding\":[\"br;q=1.0, gzip;q=0.9, deflate;q=0.8\"],\"Depth\":[\"1\"],\"Accept-Language\":[\"en-SA;q=1.0\"],\"Content-Length\":[\"2213\"],\"X-Forwarded-Host\":[\"blessednest.in\"],\"X-Nc-Account\":[\"Arpiththomas https://blessednest.in\"],\"X-Nc-Checkinterceptor\":[\"true\"],\"Ocs-Apirequest\":[\"true\"],\"Authorization\":[\"REDACTED\"],\"Via\":[\"3.0 Caddy\"],\"Cookie\":[\"REDACTED\"],\"X-Forwarded-For\":[\"100.81.66.51\"],\"Priority\":[\"u=3, i\"],\"User-Agent\":[\"Mozilla/5.0 (iOS) Nextcloud-iOS/35.3.1\"],\"Accept\":[\"application/xml\"],\"X-Forwarded-Proto\":[\"https\"],\"Content-Type\":[\"application/xml\"]},\"tls\":{\"resumed\":false,\"version\":772,\"cipher_suite\":4865,\"proto\":\"h3\",\"server_name\":\"blessednest.in\",\"ech\":false}},\"error\":\"writing: H3 error (0x0)\"}",
-    "2026-12-22T08:35:57.241311+00:00 [AI-HEAL] restart_caddy -> ok"
+    "[2026-12-22T08:49:17+00:00] log-reset: Cleared historical heal entries after HTTP/3 fix"
   ],
   "telemetry": {
     "wifi": {
@@ -84,12 +70,12 @@
       "usb_2_1_4_control": "on"
     },
     "system": {
-      "load_1m": "0.14",
-      "load_5m": "0.15",
-      "load_15m": "0.15",
-      "ram_used_gb": 1.08,
+      "load_1m": "1.46",
+      "load_5m": "0.52",
+      "load_15m": "0.27",
+      "ram_used_gb": 1.44,
       "ram_total_gb": 11.57,
-      "ram_use_pct": 9.3,
+      "ram_use_pct": 12.4,
       "thermals": [
         {
           "zone": "thermal_zone0",
@@ -104,7 +90,7 @@
         {
           "zone": "thermal_zone2",
           "type": "x86_pkg_temp",
-          "temp_c": 37.0
+          "temp_c": 39.0
         }
       ]
     },
@@ -113,7 +99,7 @@
         {
           "unit": "blessednest-watch.timer",
           "active": "active",
-          "last_trigger": "Tue 2026-12-22 08:49:16 UTC",
+          "last_trigger": "Tue 2026-12-22 08:50:19 UTC",
           "next_run": ""
         },
         {
