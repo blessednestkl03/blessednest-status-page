@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-22T08:51:29+00:00",
-  "uptime": "up 3 hours, 25 minutes",
+  "timestamp": "2026-12-22T08:52:39+00:00",
+  "uptime": "up 3 hours, 26 minutes",
   "services": {
     "tailscaled": "active",
     "caddy": "active",
@@ -70,12 +70,12 @@
       "usb_2_1_4_control": "on"
     },
     "system": {
-      "load_1m": "0.45",
-      "load_5m": "0.41",
-      "load_15m": "0.25",
-      "ram_used_gb": 1.42,
+      "load_1m": "0.14",
+      "load_5m": "0.32",
+      "load_15m": "0.23",
+      "ram_used_gb": 1.35,
       "ram_total_gb": 11.57,
-      "ram_use_pct": 12.3,
+      "ram_use_pct": 11.7,
       "thermals": [
         {
           "zone": "thermal_zone0",
@@ -99,7 +99,7 @@
         {
           "unit": "blessednest-watch.timer",
           "active": "active",
-          "last_trigger": "Tue 2026-12-22 08:51:29 UTC",
+          "last_trigger": "Tue 2026-12-22 08:52:39 UTC",
           "next_run": ""
         },
         {
