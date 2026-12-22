@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-22T08:35:45+00:00",
-  "uptime": "up 3 hours, 9 minutes",
+  "timestamp": "2026-12-22T08:36:49+00:00",
+  "uptime": "up 3 hours, 10 minutes",
   "services": {
     "tailscaled": "active",
     "caddy": "active",
@@ -74,22 +74,24 @@
     "[2026-12-22T05:26:35+00:00] boot-heal: Disabled Wi-Fi power save on wlxa829dc317ef3",
     "[2026-12-22T05:26:35+00:00] boot-heal: Restarted service caddy",
     "[2026-12-22T05:26:37+00:00] boot-heal: Completed post-boot monitor & AI triage snapshot",
-    "2026-12-22T08:28:43+00:00 [HEAL] Restarting ctr_nextcloud-redis (status=exited, health=none)"
+    "2026-12-22T08:28:43+00:00 [HEAL] Restarting ctr_nextcloud-redis (status=exited, health=none)",
+    "2026-12-22T08:35:57.121190+00:00 [AI-ESCALATE] severity=critical action=restart_caddy issues=1 diag=Dec 22 05:26:35 blessednest caddy[1834]: {\"level\":\"info\",\"ts\":1797917195.5261064,\"logger\":\"tls\",\"msg\":\"reloading managed certificate\",\"identifiers\":[\"blessednest.in\"]} | Dec 22 05:26:35 blessednest caddy[1834]: {\"level\":\"info\",\"ts\":1797917195.5263374,\"logger\":\"tls.cache\",\"msg\":\"replaced certificate in cache\",\"subjects\":[\"blessednest.in\"],\"new_expiration\":1797960396} | Dec 22 07:41:54 blessednest caddy[1834]: {\"level\":\"warn\",\"ts\":1797925314.245757,\"logger\":\"http.handlers.reverse_proxy\",\"msg\":\"aborting with incomplete response\",\"upstream\":\"127.0.0.1:8080\",\"duration\":3.653300133,\"request\":{\"remote_ip\":\"100.81.66.51\",\"remote_port\":\"54177\",\"client_ip\":\"100.81.66.51\",\"proto\":\"HTTP/3.0\",\"method\":\"PROPFIND\",\"host\":\"blessednest.in\",\"uri\":\"/remote.php/dav/files/Arpiththomas/Family%20Vault/backup%202\",\"headers\":{\"Accept-Encoding\":[\"br;q=1.0, gzip;q=0.9, deflate;q=0.8\"],\"Depth\":[\"1\"],\"Accept-Language\":[\"en-SA;q=1.0\"],\"Content-Length\":[\"2213\"],\"X-Forwarded-Host\":[\"blessednest.in\"],\"X-Nc-Account\":[\"Arpiththomas https://blessednest.in\"],\"X-Nc-Checkinterceptor\":[\"true\"],\"Ocs-Apirequest\":[\"true\"],\"Authorization\":[\"REDACTED\"],\"Via\":[\"3.0 Caddy\"],\"Cookie\":[\"REDACTED\"],\"X-Forwarded-For\":[\"100.81.66.51\"],\"Priority\":[\"u=3, i\"],\"User-Agent\":[\"Mozilla/5.0 (iOS) Nextcloud-iOS/35.3.1\"],\"Accept\":[\"application/xml\"],\"X-Forwarded-Proto\":[\"https\"],\"Content-Type\":[\"application/xml\"]},\"tls\":{\"resumed\":false,\"version\":772,\"cipher_suite\":4865,\"proto\":\"h3\",\"server_name\":\"blessednest.in\",\"ech\":false}},\"error\":\"writing: H3 error (0x0)\"}",
+    "2026-12-22T08:35:57.241311+00:00 [AI-HEAL] restart_caddy -> ok"
   ],
   "telemetry": {
     "wifi": {
       "interface": "wlxa829dc317ef3",
       "connected": true,
       "ssid": "A1 Block 1st  floor1_5GHz",
-      "signal": "-50 dBm",
+      "signal": "-52 dBm",
       "tx_bitrate": "433.3 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 1",
-      "rx_bitrate": "234.0 MBit/s VHT-MCS 5 80MHz VHT-NSS 1",
+      "rx_bitrate": "263.3 MBit/s VHT-MCS 6 80MHz VHT-NSS 1",
       "power_save": "off",
       "usb_2_1_4_control": "on"
     },
     "system": {
-      "load_1m": "0.16",
-      "load_5m": "0.11",
+      "load_1m": "0.05",
+      "load_5m": "0.08",
       "load_15m": "0.09",
       "ram_used_gb": 1.04,
       "ram_total_gb": 11.57,
@@ -117,7 +119,7 @@
         {
           "unit": "blessednest-watch.timer",
           "active": "active",
-          "last_trigger": "Tue 2026-12-22 08:34:49 UTC",
+          "last_trigger": "Tue 2026-12-22 08:35:57 UTC",
           "next_run": ""
         },
         {
