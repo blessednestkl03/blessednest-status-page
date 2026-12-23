@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-23T02:29:15+00:00",
-  "uptime": "up 17 hours, 32 minutes",
+  "timestamp": "2026-12-23T02:30:25+00:00",
+  "uptime": "up 17 hours, 34 minutes",
   "services": {
     "tailscaled": "active",
     "caddy": "active",
@@ -103,7 +103,7 @@
         {
           "unit": "blessednest-watch.timer",
           "active": "active",
-          "last_trigger": "Wed 2026-12-23 02:29:15 UTC",
+          "last_trigger": "Wed 2026-12-23 02:30:25 UTC",
           "next_run": ""
         },
         {
