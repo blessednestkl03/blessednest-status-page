@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-23T00:07:05+00:00",
-  "uptime": "up 15 hours, 10 minutes",
+  "timestamp": "2026-12-23T00:08:15+00:00",
+  "uptime": "up 15 hours, 11 minutes",
   "services": {
     "tailscaled": "active",
     "caddy": "active",
@@ -17,8 +17,8 @@
       "device": "/dev/mapper/ubuntu--vg-ubuntu--lv",
       "mount": "/",
       "size_gb": 465.9,
-      "used_gb": 13.1,
-      "avail_gb": 432.8,
+      "used_gb": 13.2,
+      "avail_gb": 432.7,
       "use_pct": 3
     },
     {
@@ -33,7 +33,7 @@
       "device": "/dev/sda1",
       "mount": "/mnt/seagate1tb",
       "size_gb": 915.8,
-      "used_gb": 53.2,
+      "used_gb": 53.3,
       "avail_gb": 816.0,
       "use_pct": 7
     },
@@ -67,19 +67,19 @@
       "interface": "wlxa829dc317ef3",
       "connected": true,
       "ssid": "A1 Block 1st  floor1_5GHz",
-      "signal": "-52 dBm",
+      "signal": "-50 dBm",
       "tx_bitrate": "433.3 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 1",
-      "rx_bitrate": "234.0 MBit/s VHT-MCS 5 80MHz VHT-NSS 1",
+      "rx_bitrate": "175.5 MBit/s VHT-MCS 4 80MHz VHT-NSS 1",
       "power_save": "off",
       "usb_2_1_4_control": "unknown"
     },
     "system": {
-      "load_1m": "0.19",
-      "load_5m": "0.12",
-      "load_15m": "0.04",
-      "ram_used_gb": 1.09,
+      "load_1m": "0.56",
+      "load_5m": "0.22",
+      "load_15m": "0.08",
+      "ram_used_gb": 1.1,
       "ram_total_gb": 11.57,
-      "ram_use_pct": 9.4,
+      "ram_use_pct": 9.5,
       "thermals": [
         {
           "zone": "thermal_zone0",
@@ -94,7 +94,7 @@
         {
           "zone": "thermal_zone2",
           "type": "x86_pkg_temp",
-          "temp_c": 37.0
+          "temp_c": 40.0
         }
       ]
     },
@@ -103,7 +103,7 @@
         {
           "unit": "blessednest-watch.timer",
           "active": "active",
-          "last_trigger": "Wed 2026-12-23 00:07:05 UTC",
+          "last_trigger": "Wed 2026-12-23 00:08:15 UTC",
           "next_run": ""
         },
         {
