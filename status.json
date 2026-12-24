@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-24T15:24:46+00:00",
-  "uptime": "up 1 day, 8 hours, 13 minutes",
+  "timestamp": "2026-12-24T15:26:00+00:00",
+  "uptime": "up 1 day, 8 hours, 14 minutes",
   "services": {
     "tailscaled": "active",
     "caddy": "active",
@@ -80,15 +80,15 @@
       "connected": true,
       "ssid": "A1 Block 1st  floor1_5GHz",
       "signal": "-52 dBm",
-      "tx_bitrate": "433.3 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 1",
+      "tx_bitrate": "390.0 MBit/s VHT-MCS 8 80MHz short GI VHT-NSS 1",
       "rx_bitrate": "234.0 MBit/s VHT-MCS 5 80MHz VHT-NSS 1",
       "power_save": "off",
       "usb_2_1_4_control": "unknown"
     },
     "system": {
-      "load_1m": "0.11",
-      "load_5m": "0.14",
-      "load_15m": "0.11",
+      "load_1m": "0.18",
+      "load_5m": "0.17",
+      "load_15m": "0.13",
       "ram_used_gb": 1.27,
       "ram_total_gb": 11.57,
       "ram_use_pct": 11.0,
@@ -115,7 +115,7 @@
         {
           "unit": "blessednest-watch.timer",
           "active": "active",
-          "last_trigger": "Thu 2026-12-24 15:24:46 UTC",
+          "last_trigger": "Thu 2026-12-24 15:26:00 UTC",
           "next_run": ""
         },
         {
