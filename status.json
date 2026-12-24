@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-24T23:03:40+00:00",
-  "uptime": "up 1 day, 15 hours, 52 minutes",
+  "timestamp": "2026-12-24T23:04:56+00:00",
+  "uptime": "up 0 minutes",
   "services": {
     "tailscaled": "active",
     "caddy": "active",
@@ -22,14 +22,6 @@
       "use_pct": 4
     },
     {
-      "device": "/dev/sdc1",
-      "mount": "/mnt/usb32",
-      "size_gb": 28.6,
-      "used_gb": 2.6,
-      "avail_gb": 26.0,
-      "use_pct": 10
-    },
-    {
       "device": "/dev/sdb2",
       "mount": "/boot",
       "size_gb": 1.9,
@@ -38,12 +30,12 @@
       "use_pct": 13
     },
     {
-      "device": "/dev/sdb1",
-      "mount": "/boot/efi",
-      "size_gb": 1.0,
-      "used_gb": 0.0,
-      "avail_gb": 1.0,
-      "use_pct": 1
+      "device": "/dev/sdc1",
+      "mount": "/mnt/usb32",
+      "size_gb": 28.6,
+      "used_gb": 2.6,
+      "avail_gb": 26.0,
+      "use_pct": 10
     },
     {
       "device": "/dev/sda1",
@@ -52,16 +44,18 @@
       "used_gb": 54.1,
       "avail_gb": 815.1,
       "use_pct": 7
+    },
+    {
+      "device": "/dev/sdb1",
+      "mount": "/boot/efi",
+      "size_gb": 1.0,
+      "used_gb": 0.0,
+      "avail_gb": 1.0,
+      "use_pct": 1
     }
   ],
-  "errors": [
-    "Dec 23 07:11:08 blessednest kernel: e1000e 0000:00:19.0: probe with driver e1000e failed with error -3",
-    "Dec 24 05:12:30 blessednest systemd[1]: Failed to start blessednest-watch.service - blessednest Website Uptime Watchdog.",
-    "Dec 24 22:56:51 blessednest systemd[1]: Failed to start nextcloud-vault-scan.service - Nextcloud Family Vault shared storage scan every 1 minute.",
-    "Dec 24 22:58:01 blessednest systemd[1]: Failed to start nextcloud-vault-scan.service - Nextcloud Family Vault shared storage scan every 1 minute."
-  ],
+  "errors": [],
   "actions": [
-    "[2026-12-22T08:49:17+00:00] log-reset: Cleared historical heal entries after HTTP/3 fix",
     "[2026-12-22T08:56:29+00:00] boot-heal: Starting post-boot recovery pass",
     "[2026-12-22T08:56:33+00:00] boot-heal: Disabled Wi-Fi power save on wlxa829dc317ef3",
     "[2026-12-22T08:56:34+00:00] boot-heal: Restarted service caddy",
@@ -74,26 +68,28 @@
     "2026-12-23T07:12:27+00:00 [COOLDOWN] Skipping svc_caddy (retry in 238s)",
     "2026-12-23T07:13:30+00:00 [COOLDOWN] Skipping svc_caddy (retry in 174s)",
     "2026-12-23T07:15:10+00:00 [COOLDOWN] Skipping svc_caddy (retry in 74s)",
-    "2026-12-23T07:16:14+00:00 [COOLDOWN] Skipping svc_caddy (retry in 10s)"
+    "2026-12-23T07:16:14+00:00 [COOLDOWN] Skipping svc_caddy (retry in 10s)",
+    "[2026-12-24T23:04:56+00:00] boot-heal: Starting post-boot recovery pass",
+    "[2026-12-24T23:04:56+00:00] boot-heal: Disabled Wi-Fi power save on wlxa829dc317ef3"
   ],
   "telemetry": {
     "wifi": {
       "interface": "wlxa829dc317ef3",
       "connected": true,
       "ssid": "A1 Block 1st  floor1_5GHz",
-      "signal": "-54 dBm",
+      "signal": "-52 dBm",
       "tx_bitrate": "433.3 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 1",
-      "rx_bitrate": "263.3 MBit/s VHT-MCS 6 80MHz VHT-NSS 1",
+      "rx_bitrate": "234.0 MBit/s VHT-MCS 5 80MHz VHT-NSS 1",
       "power_save": "off",
       "usb_2_1_4_control": "unknown"
     },
     "system": {
-      "load_1m": "0.29",
-      "load_5m": "0.23",
-      "load_15m": "0.14",
-      "ram_used_gb": 1.35,
+      "load_1m": "1.11",
+      "load_5m": "0.26",
+      "load_15m": "0.09",
+      "ram_used_gb": 0.85,
       "ram_total_gb": 11.57,
-      "ram_use_pct": 11.7,
+      "ram_use_pct": 7.3,
       "thermals": [
         {
           "zone": "thermal_zone0",
@@ -108,7 +104,7 @@
         {
           "zone": "thermal_zone2",
           "type": "x86_pkg_temp",
-          "temp_c": 40.0
+          "temp_c": 42.0
         }
       ]
     },
@@ -117,7 +113,7 @@
         {
           "unit": "blessednest-watch.timer",
           "active": "active",
-          "last_trigger": "Thu 2026-12-24 23:03:40 UTC",
+          "last_trigger": "",
           "next_run": ""
         },
         {
