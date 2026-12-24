@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-24T05:10:20+00:00",
-  "uptime": "up 21 hours, 59 minutes",
+  "timestamp": "2026-12-24T05:11:30+00:00",
+  "uptime": "up 22 hours, 0 minutes",
   "services": {
     "tailscaled": "active",
     "caddy": "active",
@@ -79,18 +79,18 @@
       "connected": true,
       "ssid": "A1 Block 1st  floor1_5GHz",
       "signal": "-52 dBm",
-      "tx_bitrate": "325.0 MBit/s VHT-MCS 7 80MHz short GI VHT-NSS 1",
-      "rx_bitrate": "234.0 MBit/s VHT-MCS 5 80MHz VHT-NSS 1",
+      "tx_bitrate": "433.3 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 1",
+      "rx_bitrate": "263.3 MBit/s VHT-MCS 6 80MHz VHT-NSS 1",
       "power_save": "off",
       "usb_2_1_4_control": "unknown"
     },
     "system": {
-      "load_1m": "0.15",
-      "load_5m": "0.12",
-      "load_15m": "0.09",
-      "ram_used_gb": 1.24,
+      "load_1m": "0.25",
+      "load_5m": "0.14",
+      "load_15m": "0.10",
+      "ram_used_gb": 1.25,
       "ram_total_gb": 11.57,
-      "ram_use_pct": 10.7,
+      "ram_use_pct": 10.8,
       "thermals": [
         {
           "zone": "thermal_zone0",
@@ -114,7 +114,7 @@
         {
           "unit": "blessednest-watch.timer",
           "active": "active",
-          "last_trigger": "Thu 2026-12-24 05:10:20 UTC",
+          "last_trigger": "Thu 2026-12-24 05:11:30 UTC",
           "next_run": ""
         },
         {
@@ -144,7 +144,7 @@
         "url": "http://status.blessednest.in",
         "status": 0,
         "ok": false,
-        "error": "<urlopen error [Errno -2] Name or service not known>"
+        "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
       },
       {
         "url": "http://127.0.0.1:8080",
