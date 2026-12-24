@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-24T18:40:10+00:00",
-  "uptime": "up 1 day, 11 hours, 29 minutes",
+  "timestamp": "2026-12-24T18:41:20+00:00",
+  "uptime": "up 1 day, 11 hours, 30 minutes",
   "services": {
     "tailscaled": "active",
     "caddy": "active",
@@ -79,9 +79,9 @@
       "interface": "wlxa829dc317ef3",
       "connected": true,
       "ssid": "A1 Block 1st  floor1_5GHz",
-      "signal": "-54 dBm",
+      "signal": "-56 dBm",
       "tx_bitrate": "433.3 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 1",
-      "rx_bitrate": "263.3 MBit/s VHT-MCS 6 80MHz VHT-NSS 1",
+      "rx_bitrate": "292.5 MBit/s VHT-MCS 7 80MHz VHT-NSS 1",
       "power_save": "off",
       "usb_2_1_4_control": "unknown"
     },
@@ -115,7 +115,7 @@
         {
           "unit": "blessednest-watch.timer",
           "active": "active",
-          "last_trigger": "Thu 2026-12-24 18:40:10 UTC",
+          "last_trigger": "Thu 2026-12-24 18:41:20 UTC",
           "next_run": ""
         },
         {
